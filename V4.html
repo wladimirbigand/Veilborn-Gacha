@@ -1,0 +1,2927 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mini Gacha RPG – Veilborn Ascension (Sprites)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+    :root {
+        --bg: #050712;
+        --bg-soft: #090c18;
+        --bg-softer: #0d111f;
+        --border-subtle: #1f2933;
+        --border-strong: #374151;
+        --accent: #38bdf8;   /* cyan discret */
+        --accent-soft: rgba(56, 189, 248, 0.1);
+        --accent-strong: #0ea5e9;
+        --text: #f9fafb;
+        --muted: #9ca3af;
+        --danger: #f97373;
+        --success: #4ade80;
+        --radius-lg: 14px;
+        --radius-md: 9px;
+        --shadow-soft: 0 14px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+            sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        background-color: var(--bg);
+        background-image:
+            radial-gradient(circle at top, #111827 0, transparent 55%);
+        background-attachment: fixed;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Image de fond en bas de page */
+    body::before {
+        content: "";
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 100vh; /* tu peux ajuster */
+        background-image: url("./Assets/Background.png"); /* 🔁 remplace par ton image */
+        background-repeat: no-repeat;
+        background-position: bottom center;
+        background-size: cover; /* pas de déformation, reste en bas */
+        opacity: 0.28;            /* plus ou moins visible */
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .app {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 16px;
+    }
+
+    header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    header .title {
+        font-size: 1.6rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text);
+    }
+
+    header .subtitle {
+        font-size: 0.85rem;
+        color: var(--muted);
+    }
+
+    .currencies {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .currency-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background-color: #020617;
+        border: 1px solid var(--border-subtle);
+        font-size: 0.8rem;
+    }
+
+    .currency-pill span.value {
+        font-weight: 600;
+    }
+
+    .badge {
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.7rem;
+        background-color: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid rgba(56, 189, 248, 0.5);
+    }
+
+    /* Tabs */
+    .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .tab-btn {
+        border-radius: 999px;
+        padding: 5px 11px;
+        font-size: 0.8rem;
+        background-color: #020617;
+        border: 1px solid var(--border-subtle);
+        color: var(--muted);
+        cursor: pointer;
+        transition: background-color 0.12s ease, border-color 0.12s ease,
+            color 0.12s ease, transform 0.08s ease;
+    }
+
+    .tab-btn.active {
+        background-color: var(--accent-soft);
+        color: var(--text);
+        border-color: var(--accent);
+    }
+
+    .tab-btn:hover {
+        transform: translateY(-1px);
+        border-color: var(--accent);
+    }
+
+    main {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.1fr);
+        gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+        main {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .card {
+        background-color: rgba(10, 12, 24, 0.95);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-subtle);
+        box-shadow: var(--shadow-soft);
+        padding: 12px;
+        backdrop-filter: blur(6px);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 8px;
+    }
+
+    .card-title {
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .card-subtitle {
+        font-size: 0.78rem;
+        color: var(--muted);
+    }
+
+    .panel {
+        display: none;
+    }
+
+    .panel.active {
+        display: block;
+    }
+
+    /* Boutons */
+
+    button {
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        background-color: #020617;
+        color: var(--text);
+        padding: 6px 11px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: background-color 0.1s ease, transform 0.08s ease,
+            box-shadow 0.1s ease, border-color 0.1s ease;
+    }
+
+    button.primary {
+        background-color: var(--accent-strong);
+        border-color: var(--accent-strong);
+        color: #0b1120;
+        font-weight: 600;
+    }
+
+    button.small {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+    }
+
+    button.danger {
+        background-color: #7f1d1d;
+        border-color: #b91c1c;
+    }
+
+    button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+        border-color: var(--accent);
+    }
+
+    button:disabled {
+        opacity: 0.5;
+        cursor: default;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .gacha-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .gacha-results {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .char-card {
+        flex: 0 0 170px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        background-color: #020617;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 0.78rem;
+    }
+
+    .char-card-top {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .char-portrait,
+    .char-portrait-sm,
+    .codex-portrait {
+        object-fit: cover;
+        border-radius: 9px;
+        background-color: #020617;
+    }
+
+    .char-portrait {
+        width: 54px;
+        height: 54px;
+    }
+
+    .char-portrait-sm {
+        width: 26px;
+        height: 26px;
+    }
+
+    .codex-portrait {
+        width: 40px;
+        height: 40px;
+    }
+
+    .char-card-text {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+    }
+
+    .char-name {
+        font-weight: 600;
+    }
+
+    .char-rarity {
+        font-size: 0.75rem;
+    }
+
+    .char-stats {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.72rem;
+        color: var(--muted);
+    }
+
+    .inventory-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 260px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+
+    .inventory-item {
+        display: grid;
+        grid-template-columns: auto 1.8fr 1.6fr auto;
+        gap: 6px;
+        align-items: center;
+        padding: 6px 8px;
+        border-radius: var(--radius-md);
+        background-color: #020617;
+        border: 1px solid var(--border-subtle);
+        font-size: 0.76rem;
+    }
+
+    .inventory-item-main {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .inventory-item-meta {
+        font-size: 0.7rem;
+        color: var(--muted);
+    }
+
+    .team-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+    }
+
+    .team-slot {
+        flex: 0 0 145px;
+        min-height: 70px;
+        border-radius: var(--radius-md);
+        border: 1px dashed var(--border-subtle);
+        padding: 6px;
+        font-size: 0.76rem;
+        display: flex;
+        flex-direction: row;
+        gap: 6px;
+        align-items: center;
+        background-color: #020617;
+    }
+
+    .team-slot.filled {
+        border-style: solid;
+    }
+
+    .team-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 6px;
+        border-radius: 999px;
+        border: 1px solid var(--border-subtle);
+        font-size: 0.7rem;
+        color: var(--muted);
+        gap: 4px;
+    }
+
+    .stats-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+        font-size: 0.75rem;
+        color: var(--muted);
+    }
+
+    .log {
+        max-height: 320px;
+        overflow-y: auto;
+        font-size: 0.76rem;
+        display: flex;
+        flex-direction: column-reverse;
+        border-radius: var(--radius-md);
+        background-color: #020617;
+        border: 1px solid var(--border-subtle);
+        padding: 6px 8px;
+    }
+
+    .log-entry {
+        padding: 3px 0;
+        border-bottom: 1px solid rgba(31, 41, 55, 0.5);
+    }
+
+    .log-entry:last-child {
+        border-bottom: none;
+    }
+
+    .log-entry span.tag {
+        font-size: 0.65rem;
+        margin-right: 4px;
+    }
+
+    .dev-tools {
+        margin-top: 8px;
+        font-size: 0.72rem;
+        color: var(--muted);
+    }
+
+    /* === BATTLEFIELD VISUEL === */
+    .battle-arena {
+        margin-top: 8px;
+        border-radius: var(--radius-lg);
+        padding: 10px 12px;
+        background-color: rgba(9, 11, 24, 0.95);
+        border: 1px solid var(--border-subtle);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        min-height: 180px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .battle-arena::after {
+        content: "";
+        position: absolute;
+        left: -20%;
+        right: -20%;
+        bottom: 14px;
+        height: 28px;
+        background: radial-gradient(circle at center, rgba(0, 0, 0, 0.7), transparent 60%);
+        pointer-events: none;
+    }
+
+    .battle-side-allies {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .battle-side-enemy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .ally-card-mini {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 6px;
+        border-radius: 10px;
+        background-color: #020617;
+        border: 1px solid var(--border-subtle);
+        min-width: 150px;
+    }
+
+    .ally-sprite {
+        width: 38px;
+        height: 38px;
+        object-fit: contain;
+        border-radius: 8px;
+        background-color: #020617;
+    }
+
+    .ally-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 0.72rem;
+    }
+
+    .ally-name {
+        font-weight: 600;
+    }
+
+    .hp-bar-small-wrap {
+        width: 100%;
+        height: 7px;
+        border-radius: 999px;
+        background-color: #020617;
+        border: 1px solid var(--border-subtle);
+        overflow: hidden;
+    }
+
+    .hp-bar-small {
+        height: 100%;
+        background: linear-gradient(90deg, #22c55e, #eab308, #ef4444);
+    }
+
+    .enemy-portrait-large {
+        width: 82px;
+        height: 82px;
+        object-fit: contain;
+        border-radius: 999px;
+        background-color: #020617;
+        border: 2px solid var(--border-strong);
+    }
+
+    /* Animations attaques */
+    @keyframes attack-bounce {
+        0%   { transform: translateX(0) scale(1); }
+        40%  { transform: translateX(6px) scale(1.03); }
+        100% { transform: translateX(0) scale(1); }
+    }
+
+    @keyframes hit-shake {
+        0% { transform: translateX(0); }
+        25% { transform: translateX(-4px); }
+        50% { transform: translateX(3px); }
+        75% { transform: translateX(-2px); }
+        100% { transform: translateX(0); }
+    }
+
+    .attack-anim {
+        animation: attack-bounce 0.25s ease-out;
+    }
+
+    .hit-anim {
+        animation: hit-shake 0.25s ease-out;
+    }
+
+    /* Codex */
+    .codex-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-height: 320px;
+        overflow-y: auto;
+    }
+
+    .codex-item {
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        padding: 8px;
+        background-color: #020617;
+        font-size: 0.78rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .codex-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 4px;
+    }
+
+    .codex-name {
+        font-weight: 600;
+    }
+
+    .codex-rarity {
+        font-size: 0.75rem;
+    }
+
+    .codex-body {
+        font-size: 0.75rem;
+        color: var(--muted);
+    }
+
+    .loot-icon {
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        object-fit: cover;
+        vertical-align: middle;
+        margin-right: 4px;
+        background-color: #020617;
+    }
+</style>
+
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <div>
+          <div class="title">VEILBORN GACHA</div>
+          <div class="subtitle">
+            Gacha, XP, loots, ascension & sprites – full client-side
+          </div>
+        </div>
+        <div class="currencies">
+          <div class="currency-pill">
+            💰 Or :
+            <span id="goldDisplay" class="value">0</span>
+          </div>
+          <div class="currency-pill">
+            💎 Gems :
+            <span id="gemsDisplay" class="value">0</span>
+          </div>
+          <div class="currency-pill">
+            <span class="badge">Sauvegarde locale</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-panel="gachaPanel">
+          Invocations
+        </button>
+        <button class="tab-btn" data-panel="teamPanel">Mon équipe</button>
+        <button class="tab-btn" data-panel="questPanel">Quêtes</button>
+        <button class="tab-btn" data-panel="codexPanel">Codex</button>
+        <button class="tab-btn" data-panel="battlePanel">Combat</button>
+        <button class="tab-btn" data-panel="logPanel">Journal</button>
+      </div>
+
+      <main>
+        <!-- Colonne principale -->
+        <div class="card">
+          <!-- Gacha -->
+          <section id="gachaPanel" class="panel active">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Invocation Gacha</div>
+                <div class="card-subtitle">
+                  Utilise ton Or ou tes Gems pour obtenir des personnages.
+                </div>
+              </div>
+            </div>
+
+            <div class="gacha-actions">
+              <button class="primary" onclick="pullGacha('normal', 1)">
+                🎟 Invocation normale (100 Or)
+              </button>
+              <button class="primary" onclick="pullGacha('normal', 10)">
+                🎟 x10 normal (1000 Or)
+              </button>
+              <button class="primary" onclick="pullGacha('premium', 1)">
+                💎 Invocation premium (1 Gem)
+              </button>
+              <button class="primary" onclick="pullGacha('premium', 10)">
+                💎 x10 premium (10 Gems)
+              </button>
+              <button
+                class="small"
+                onclick="resetGame()"
+                title="Efface la sauvegarde locale"
+              >
+                🔄 Reset progression
+              </button>
+            </div>
+
+            <div class="card-subtitle" style="margin-bottom: 6px">
+              Probabilités (normal) : Commun 60% · Rare 30% · Épique 9% ·
+              Légendaire 1%<br />
+              Probabilités (premium) : Commun 40% · Rare 35% · Épique 20% ·
+              Légendaire 5%
+            </div>
+
+            <div id="lastGachaResults" class="gacha-results"></div>
+          </section>
+
+          <!-- Équipe -->
+          <section id="teamPanel" class="panel">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Gestion de l'équipe & Ascension</div>
+                <div class="card-subtitle">
+                  Ajoute des personnages à ton équipe (max 3) et utilise les
+                  loots pour les faire monter en ascension.
+                </div>
+              </div>
+            </div>
+
+            <h4 style="margin: 6px 0">Inventaire</h4>
+            <div id="inventoryList" class="inventory-list"></div>
+
+            <h4 style="margin: 8px 0 4px">Équipe actuelle</h4>
+            <div id="teamList" class="team-list"></div>
+          </section>
+
+          <section id="questPanel" class="panel">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Quêtes & missions</div>
+                <div class="card-subtitle">
+                  Termine des objectifs pour gagner Or, Gems et ressources, ou
+                  envoie ton équipe en exploration.
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="energyInfo"
+              class="card-subtitle"
+              style="margin-bottom: 4px"
+            ></div>
+            <div
+              id="expeditionCooldownInfo"
+              class="card-subtitle"
+              style="margin-bottom: 6px"
+            ></div>
+
+            <h4 style="margin: 8px 0 4px">Missions d'exploration</h4>
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                margin-bottom: 8px;
+              "
+            >
+              <button class="small" onclick="runExpedition('short')">
+                🔍 Exploration courte (+80 Or)
+              </button>
+              <button class="small" onclick="runExpedition('standard')">
+                🧭 Patrouille standard (+200 Or, petite chance de loot)
+              </button>
+            </div>
+
+            <h4 style="margin: 8px 0 4px">Quêtes</h4>
+            <div id="questList" class="inventory-list"></div>
+          </section>
+
+          <!-- Codex -->
+          <section id="codexPanel" class="panel">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Codex des héros</div>
+                <div class="card-subtitle">
+                  Liste complète des personnages disponibles, avec leurs stats
+                  de base.
+                </div>
+              </div>
+            </div>
+            <div id="codexList" class="codex-list"></div>
+          </section>
+
+          <!-- Combat -->
+          <section id="battlePanel" class="panel">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Combat contre le Nexus Engine</div>
+                <div class="card-subtitle">
+                  Ton équipe affronte un boss à droite. Le combat est auto, tour
+                  par tour, mais tu vois chaque attaque se jouer visuellement.
+                </div>
+              </div>
+            </div>
+
+            <div class="battle-info" id="battleTurnInfo">
+              Clique sur “Lancer un combat” pour commencer.
+            </div>
+
+            <div class="battle-arena">
+              <!-- ALLIES À GAUCHE -->
+              <div class="battle-side-allies" id="battleArenaAllies">
+                <!-- rempli par JS -->
+              </div>
+
+              <!-- BOSS À DROITE -->
+              <div class="battle-side-enemy">
+                <img
+                  id="enemySprite"
+                  class="enemy-portrait-large"
+                  src=""
+                  alt="Boss"
+                />
+                <div
+                  class="hp-bar-small-wrap"
+                  style="margin-top: 4px; width: 140px"
+                >
+                  <div
+                    id="enemyHpBar"
+                    class="hp-bar-small"
+                    style="width: 100%"
+                  ></div>
+                </div>
+                <div
+                  class="battle-info"
+                  id="enemyStatsText"
+                  style="text-align: right; margin-top: 2px"
+                ></div>
+              </div>
+            </div>
+
+            <div
+              style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap"
+            >
+              <button class="primary" onclick="startBattle()">
+                ⚔️ Lancer un combat
+              </button>
+              <button
+                class="small"
+                id="battleSpeedBtn"
+                onclick="toggleBattleSpeed()"
+              >
+                ⚡ Vitesse x1
+              </button>
+            </div>
+
+            <div
+              class="stats-bar"
+              id="battleStats"
+              style="margin-top: 8px"
+            ></div>
+          </section>
+
+          <!-- Journal -->
+          <section id="logPanel" class="panel">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Journal d'événements</div>
+                <div class="card-subtitle">
+                  Historique des tirages, combats, ascensions & loots (les plus
+                  récents en haut).
+                </div>
+              </div>
+            </div>
+            <div id="log" class="log"></div>
+
+            <div class="dev-tools">
+              <strong>Outils debug (optionnels)</strong><br />
+              <button class="small" onclick="grantDebugResources()">
+                +1000 Or & +10 Gems
+              </button>
+              <span style="margin-left: 4px">(à retirer en prod)</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Colonne secondaire : récap -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Récap & Infos</div>
+          </div>
+          <div class="card-subtitle">
+            Petit panneau de résumé rapide de ta progression.
+          </div>
+
+          <div class="stats-bar" style="margin-top: 10px">
+            <div>🎰 Tirages : <span id="statPulls">0</span></div>
+            <div>⚔️ Victoires : <span id="statWins">0</span></div>
+            <div>💀 Défaites : <span id="statLosses">0</span></div>
+          </div>
+
+          <h4 style="margin: 10px 0 4px">Loots cumulés</h4>
+          <div id="lootSummary" class="stats-bar"></div>
+
+          <h4 style="margin: 10px 0 4px">Composition de l'équipe</h4>
+          <div
+            id="teamSummary"
+            class="inventory-list"
+            style="max-height: 220px"
+          ></div>
+
+          <h4 style="margin: 10px 0 4px">Modification & ascension</h4>
+          <p style="font-size: 0.78rem; color: var(--muted); line-height: 1.4">
+            Tout est dans le JS :
+            <code>CHARACTERS</code>, <code>RARITIES</code>,
+            <code>LOOT_RARITIES</code>, <code>ASSETS</code> et la logique
+            d'<code>ascendCharacter()</code>. Tu peux ajuster les coûts
+            d'ascension, les bonus de stats, les noms & icônes de loots, ainsi
+            que les chemins des sprites.
+          </p>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      /**********************************************************
+       * CONFIG VISUELLE (CHEMINS IMAGES)
+       **********************************************************/
+      const ASSETS = {
+        defaultCharacter: "assets/characters/default.png", // à remplacer
+        enemyRobot: "./Assets/MécaKnight.png", // à remplacer
+      };
+
+      function startCooldownLoop() {
+        // On évite de créer plusieurs intervals (au cas où init serait relancé)
+        if (window.__cooldownLoopStarted) return;
+        window.__cooldownLoopStarted = true;
+
+        setInterval(() => {
+          // Met à jour uniquement ce qui dépend du temps
+          try {
+            // Energie + cooldown expéditions
+            renderEnergyUI();
+            // Cooldowns quêtes + texte "En recharge (00:xx)"
+            renderQuests();
+          } catch (e) {
+            console.warn("Erreur dans la boucle de cooldown :", e);
+          }
+        }, 1000); // toutes les secondes
+      }
+
+      /**********************************************************
+       * CONFIG DATA – PERSOS, RARETÉS, XP, LOOTS
+       **********************************************************/
+
+      const RARITIES = {
+        Commun: {
+          color: "#9ca3af",
+          label: "Commun",
+          normalWeight: 60,
+          premiumWeight: 40,
+        },
+        Rare: {
+          color: "#38bdf8",
+          label: "Rare",
+          normalWeight: 30,
+          premiumWeight: 35,
+        },
+        Épique: {
+          color: "#a855f7",
+          label: "Épique",
+          normalWeight: 9,
+          premiumWeight: 20,
+        },
+        Légendaire: {
+          color: "#facc15",
+          label: "Légendaire",
+          normalWeight: 1,
+          premiumWeight: 5,
+        },
+      };
+
+      // Raretés de LOOT en combat (avec icône personnalisable)
+      const LOOT_RARITIES = {
+        Commun: {
+          color: RARITIES["Commun"].color,
+          victoryWeight: 70,
+          defeatWeight: 90,
+          icon: "./Assets/1.png", // à remplacer
+        },
+        Rare: {
+          color: RARITIES["Rare"].color,
+          victoryWeight: 22,
+          defeatWeight: 9,
+          icon: "./Assets/2.png", // à remplacer
+        },
+        Épique: {
+          color: RARITIES["Épique"].color,
+          victoryWeight: 7,
+          defeatWeight: 1,
+          icon: "./Assets/3.png", // à remplacer
+        },
+        Légendaire: {
+          color: RARITIES["Légendaire"].color,
+          victoryWeight: 1,
+          defeatWeight: 0,
+          icon: "./Assets/4.png", // à remplacer
+        },
+      };
+
+      // Personnages : ajoute juste tes chemins de sprites ici
+      const CHARACTERS = [
+        {
+          id: "ezura",
+          name: "Ezura",
+          rarity: "Épique",
+          baseHp: 130,
+          baseAtk: 28,
+          description:
+            "Chevalier du néant, spécialisée dans les frappes lourdes.",
+          img: "./Assets/Ezura.png",
+        },
+        {
+          id: "hexia",
+          name: "Hexia",
+          rarity: "Épique",
+          baseHp: 125,
+          baseAtk: 27,
+          description:
+            "Sorcière des flammes dorées, manipule le feu à distance.",
+          img: "./Assets/Hexia.png",
+        },
+        {
+          id: "inya",
+          name: "Inya",
+          rarity: "Rare",
+          baseHp: 120,
+          baseAtk: 22,
+          description:
+            "Mystique énigmatique, alterne soutien et dégâts magiques.",
+          img: "./Assets/Inya.png",
+        },
+        {
+          id: "jynah",
+          name: "Jynah",
+          rarity: "Rare",
+          baseHp: 125,
+          baseAtk: 23,
+          description: "Éclaireuse rapide, excellente en ouverture de combat.",
+          img: "./Assets/Jynah.png",
+        },
+        {
+          id: "kaelun",
+          name: "Kaelun",
+          rarity: "Légendaire",
+          baseHp: 145,
+          baseAtk: 36,
+          description: "Avatar brisé du Nexus, manie une puissance instable.",
+          img: "./Assets/Kaelun.png",
+        },
+        {
+          id: "krell",
+          name: "Krell",
+          rarity: "Épique",
+          baseHp: 140,
+          baseAtk: 29,
+          description: "Gardien de l’Abîme, armure lourde et dégâts constants.",
+          img: "./Assets/Krell.png",
+        },
+        {
+          id: "loreas",
+          name: "Loreas",
+          rarity: "Rare",
+          baseHp: 118,
+          baseAtk: 24,
+          description: "Invocateur de runes, renforce ses alliés sur la durée.",
+          img: "./Assets/Loreas.png",
+        },
+        {
+          id: "lysea",
+          name: "Lyséa",
+          rarity: "Rare",
+          baseHp: 115,
+          baseAtk: 23,
+          description:
+            "Esprit aquatique, spécialisée dans le contrôle et le soin.",
+          img: "./Assets/Lyséa.png",
+        },
+        {
+          id: "meyra",
+          name: "Meyra",
+          rarity: "Rare",
+          baseHp: 122,
+          baseAtk: 24,
+          description: "Mage lumineuse, équilibre dégâts et soutien défensif.",
+          img: "./Assets/Meyra.png",
+        },
+        {
+          id: "muor",
+          name: "Muor",
+          rarity: "Commun",
+          baseHp: 130,
+          baseAtk: 18,
+          description: "Pèlerin silencieux, plus résistant qu’il n’y paraît.",
+          img: "./Assets/Muor.png",
+        },
+        {
+          id: "nimess",
+          name: "Nimess",
+          rarity: "Commun",
+          baseHp: 120,
+          baseAtk: 17,
+          description: "Voyageur perdu, maîtrise des compétences de base.",
+          img: "./Assets/Nimess.png",
+        },
+        {
+          id: "noctrem",
+          name: "Noctrem",
+          rarity: "Épique",
+          baseHp: 128,
+          baseAtk: 30,
+          description:
+            "Jester du crépuscule, inflige de lourds dégâts imprévisibles.",
+          img: "./Assets/Noctrem.png",
+        },
+        {
+          id: "nuar",
+          name: "Nuar",
+          rarity: "Commun",
+          baseHp: 125,
+          baseAtk: 19,
+          description:
+            "Guerrier taciturne, simple mais fiable en première ligne.",
+          img: "./Assets/Nuar.png",
+        },
+        {
+          id: "omna",
+          name: "Omna",
+          rarity: "Commun",
+          baseHp: 118,
+          baseAtk: 16,
+          description: "Messagère voilée, maîtrise quelques arts de soutien.",
+          img: "./Assets/Omna.png",
+        },
+        {
+          id: "rin_val",
+          name: "Rin & Val",
+          rarity: "Légendaire",
+          baseHp: 150,
+          baseAtk: 34,
+          description:
+            "Duo inséparable, combine lumière et ténèbres dans leurs attaques.",
+          img: "./Assets/Rin & Val.png",
+        },
+        {
+          id: "rusk",
+          name: "Rusk",
+          rarity: "Commun",
+          baseHp: 135,
+          baseAtk: 18,
+          description: "Lancier obstiné, encaisse bien mais frappe modérément.",
+          img: "./Assets/Rusk.png",
+        },
+        {
+          id: "serah",
+          name: "Serah",
+          rarity: "Rare",
+          baseHp: 120,
+          baseAtk: 25,
+          description:
+            "Gardienne du temps, se spécialise dans les bursts ciblés.",
+          img: "./Assets/Serah.png",
+        },
+        {
+          id: "solya",
+          name: "Solya",
+          rarity: "Épique",
+          baseHp: 132,
+          baseAtk: 29,
+          description: "Héroïne brisée par le Nexus, dégâts élevés et fragile.",
+          img: "./Assets/Solya.png",
+        },
+        {
+          id: "teyla",
+          name: "Teyla",
+          rarity: "Commun",
+          baseHp: 115,
+          baseAtk: 17,
+          description:
+            "Exploratrice discrète, bon perso de départ sans spécialité.",
+          img: "./Assets/Teyla.png",
+        },
+        {
+          id: "varnel",
+          name: "Varnel",
+          rarity: "Épique",
+          baseHp: 138,
+          baseAtk: 28,
+          description: "Émissaire de la glace, contrôle le terrain de combat.",
+          img: "./Assets/Varnel.png",
+        },
+        {
+          id: "vulcren",
+          name: "Vulcren",
+          rarity: "Légendaire",
+          baseHp: 148,
+          baseAtk: 37,
+          description:
+            "Dévoreur cristallin, transforme la douleur en puissance.",
+          img: "./Assets/Vulcren.png",
+        },
+        {
+          id: "xerak",
+          name: "Xerak",
+          rarity: "Légendaire",
+          baseHp: 140,
+          baseAtk: 38,
+          description: "Gardien ancestral, maître des anciens pactes du Nexus.",
+          img: "./Assets/Xerak.png",
+        },
+      ];
+
+      const QUESTS = [
+        // =====================
+        // 🎯 Quêtes faciles (4)
+        // =====================
+        {
+          id: "q_pulls_5",
+          title: "Effectuer 5 tirages Gacha",
+          type: "pulls",
+          target: 5,
+          rewardGold: 500,
+          rewardGems: 0,
+          difficulty: "easy", // 5 minutes
+        },
+        {
+          id: "q_pulls_10",
+          title: "Effectuer 10 tirages Gacha",
+          type: "pulls",
+          target: 10,
+          rewardGold: 800,
+          rewardGems: 0,
+          difficulty: "easy", // 5 minutes
+        },
+        {
+          id: "q_battles_1",
+          title: "Participer à 1 combat (victoire ou défaite)",
+          type: "battles",
+          target: 1,
+          rewardGold: 400,
+          rewardGems: 0,
+          difficulty: "easy", // 5 minutes
+        },
+        {
+          id: "q_upgrade_1_easy",
+          title: "Améliorer un héros une fois",
+          type: "upgrade", // ascension ou prestige
+          target: 1,
+          rewardGold: 300,
+          rewardGems: 0,
+          difficulty: "easy", // 5 minutes
+        },
+
+        // ======================
+        // 🎯 Quêtes moyennes (3)
+        // ======================
+        {
+          id: "q_win_1",
+          title: "Gagner 1 combat contre le boss",
+          type: "wins",
+          target: 1,
+          rewardGold: 600,
+          rewardGems: 1,
+          difficulty: "medium", // 10 minutes
+        },
+        {
+          id: "q_pulls_20",
+          title: "Effectuer 20 tirages Gacha",
+          type: "pulls",
+          target: 20,
+          rewardGold: 1200,
+          rewardGems: 1,
+          difficulty: "medium", // 10 minutes
+        },
+        {
+          id: "q_battles_2",
+          title: "Participer à 2 combats (victoire ou défaite)",
+          type: "battles",
+          target: 2,
+          rewardGold: 700,
+          rewardGems: 0,
+          difficulty: "medium", // 10 minutes
+        },
+
+        // ======================
+        // 🎯 Quêtes normales (3)
+        // ======================
+        {
+          id: "q_battles_3",
+          title: "Participer à 3 combats (victoire ou défaite)",
+          type: "battles",
+          target: 3,
+          rewardGold: 900,
+          rewardGems: 0,
+          difficulty: "normal", // 30 minutes
+        },
+        {
+          id: "q_win_3",
+          title: "Gagner 3 combats contre le boss",
+          type: "wins",
+          target: 3,
+          rewardGold: 1400,
+          rewardGems: 1,
+          difficulty: "normal", // 30 minutes
+        },
+        {
+          id: "q_upgrade_2_normal",
+          title: "Améliorer 2 fois des héros",
+          type: "upgrade", // ascension ou prestige
+          target: 2,
+          rewardGold: 1000,
+          rewardGems: 1,
+          difficulty: "normal", // 30 minutes
+        },
+
+        // ======================
+        // 🎯 Quêtes difficiles (2)
+        // ======================
+        {
+          id: "q_upgrade_1",
+          title: "Améliorer un héros (ascension ou prestige)",
+          type: "upgrade",
+          target: 3,
+          rewardGold: 1800,
+          rewardGems: 2,
+          difficulty: "hard", // 60 minutes
+        },
+        {
+          id: "q_win_5",
+          title: "Gagner 5 combats contre le boss",
+          type: "wins",
+          target: 5,
+          rewardGold: 2200,
+          rewardGems: 3,
+          difficulty: "hard", // 60 minutes
+        },
+      ];
+
+      const QUEST_COOLDOWN_MS = {
+        easy: 5 * 60 * 1000, // 5 min
+        medium: 10 * 60 * 1000, // 10 min
+        normal: 30 * 60 * 1000, // 30 min
+        hard: 60 * 60 * 1000, // 1 h
+      };
+
+      function getQuestCooldownMs(quest) {
+        return QUEST_COOLDOWN_MS[quest.difficulty] || 0;
+      }
+
+      // XP pour passer au niveau suivant
+      function getXpForNextLevel(level) {
+        return 50 + (level - 1) * 25;
+      }
+
+      // Coût d'ascension par rareté et palier
+      const MAX_ASCENSION = 3;
+
+      function getAscensionCost(entry, char) {
+        const asc = entry.ascension || 0;
+        if (asc >= MAX_ASCENSION) return null;
+
+        let rarityKey = char.rarity;
+        let baseCost;
+        switch (char.rarity) {
+          case "Commun":
+            baseCost = 3;
+            break;
+          case "Rare":
+            baseCost = 4;
+            break;
+          case "Épique":
+            baseCost = 5;
+            break;
+          case "Légendaire":
+            baseCost = 6;
+            break;
+          default:
+            baseCost = 4;
+        }
+        const step = asc + 1;
+        return {
+          rarity: rarityKey,
+          amount: baseCost * step,
+        };
+      }
+
+      function nowMs() {
+        return Date.now();
+      }
+
+      function formatDuration(ms) {
+        if (ms <= 0) return "0s";
+        const totalSec = Math.floor(ms / 1000);
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        if (h > 0) return `${h}h ${m.toString().padStart(2, "0")}m`;
+        if (m > 0) return `${m}m ${s.toString().padStart(2, "0")}s`;
+        return `${s}s`;
+      }
+
+      // 1 énergie toutes les 5 minutes (à ajuster si tu veux)
+      const ENERGY_REGEN_MS = 5 * 60 * 1000;
+      // cooldown global entre deux explorations (ici 2 minutes)
+      const EXPEDITION_COOLDOWN_MS = 2 * 60 * 1000;
+
+      function initEnergyState() {
+        if (!state.energy) {
+          state.energy = {
+            current: 10,
+            max: 10,
+            lastRegen: 0,
+            lastExpedition: 0,
+          };
+        }
+        if (!state.energy.lastRegen) {
+          state.energy.lastRegen = nowMs();
+        }
+      }
+
+      // régénère l'énergie en fonction du temps écoulé
+      function regenEnergy() {
+        initEnergyState();
+        const e = state.energy;
+        const now = nowMs();
+
+        if (e.current >= e.max) {
+          // on recale la base de temps quand on est full
+          e.lastRegen = now;
+          return;
+        }
+
+        if (!e.lastRegen) e.lastRegen = now;
+        const elapsed = now - e.lastRegen;
+        const gained = Math.floor(elapsed / ENERGY_REGEN_MS);
+
+        if (gained > 0) {
+          e.current = Math.min(e.max, e.current + gained);
+          e.lastRegen += gained * ENERGY_REGEN_MS;
+          saveState();
+        }
+      }
+
+      function getExpeditionCooldownRemaining() {
+        initEnergyState();
+        const now = nowMs();
+        const last = state.energy.lastExpedition || 0;
+        const remaining = EXPEDITION_COOLDOWN_MS - (now - last);
+        return Math.max(0, remaining);
+      }
+
+      function renderEnergyUI() {
+        regenEnergy();
+        const e = state.energy;
+        const energyInfo = document.getElementById("energyInfo");
+        const expeditionInfo = document.getElementById(
+          "expeditionCooldownInfo"
+        );
+
+        if (energyInfo) {
+          let txt = `Énergie : ${e.current}/${e.max}`;
+          if (e.current < e.max) {
+            const nextIn = ENERGY_REGEN_MS - (nowMs() - e.lastRegen);
+            txt += ` · Prochaine énergie dans ${formatDuration(nextIn)}`;
+          } else {
+            txt += ` · Énergie pleine`;
+          }
+          energyInfo.textContent = txt;
+        }
+
+        if (expeditionInfo) {
+          const rem = getExpeditionCooldownRemaining();
+          if (rem > 0) {
+            expeditionInfo.textContent = `Prochaine expédition possible dans ${formatDuration(
+              rem
+            )}.`;
+          } else {
+            expeditionInfo.textContent = `Expéditions disponibles maintenant.`;
+          }
+        }
+      }
+
+      const MAX_PRESTIGE = 15;
+
+      // Détermine le coût du prochain niveau de prestige
+      function getPrestigeCost(entry) {
+        const current = entry.prestige || 0;
+        if (current >= MAX_PRESTIGE) return null;
+
+        const next = current + 1;
+        let requiredCopies;
+        let goldCost;
+
+        if (next <= 5) {
+          // étoiles jaunes
+          requiredCopies = 1;
+          goldCost = 500;
+        } else if (next <= 10) {
+          // étoiles rouges
+          requiredCopies = 2;
+          goldCost = 1500;
+        } else {
+          // 11–15 étoiles violettes
+          requiredCopies = 3;
+          goldCost = 5000;
+        }
+
+        return { next, requiredCopies, goldCost };
+      }
+
+      // Combien de doublons on a réellement (copies - 1)
+      function getDuplicateCount(entry) {
+        return Math.max(0, (entry.copies || 0) - 1);
+      }
+
+      function canPrestige(entry) {
+        const cost = getPrestigeCost(entry);
+        if (!cost) return false;
+        const dupes = getDuplicateCount(entry);
+        return dupes >= cost.requiredCopies && state.gold >= cost.goldCost;
+      }
+
+      // Affichage des étoiles avec couleurs
+      function getPrestigeStarsHtml(entry) {
+        const p = entry.prestige || 0;
+        if (p <= 0)
+          return "<span style='color:var(--muted);font-size:0.75rem;'>0★</span>";
+
+        let color = "#facc15"; // jaune
+        if (p >= 6 && p <= 10) color = "#ef4444"; // rouge
+        else if (p >= 11) color = "#a855f7"; // violet
+
+        const stars = "★".repeat(p);
+        return `<span style="color:${color};font-size:0.75rem;letter-spacing:1px;">${stars}</span>`;
+      }
+
+      // Action de prestige
+      function prestigeCharacter(charId) {
+        const entry = getInventoryEntry(charId);
+        const char = getCharacterById(charId);
+        if (!entry || !char) return;
+
+        const cost = getPrestigeCost(entry);
+        if (!cost) {
+          alert("Prestige max atteint.");
+          return;
+        }
+
+        const dupes = getDuplicateCount(entry);
+        if (dupes < cost.requiredCopies) {
+          alert(
+            `Pas assez de doublons : il faut ${cost.requiredCopies} doublon(s).`
+          );
+          return;
+        }
+        if (state.gold < cost.goldCost) {
+          alert(`Pas assez d'Or : il faut ${cost.goldCost} Or.`);
+          return;
+        }
+
+        // paiement
+        state.gold -= cost.goldCost;
+        entry.copies -= cost.requiredCopies; // on consomme les doublons
+        entry.prestige = (entry.prestige || 0) + 1;
+
+        appendLog(
+          `⭐ ${char.name} atteint le prestige ${entry.prestige} (coût : ${cost.requiredCopies} doublon(s), ${cost.goldCost} Or).`,
+          "PRESTIGE"
+        );
+
+        // Quête de type "upgrade"
+        updateQuestProgress("upgrade", 1);
+
+        saveState();
+        renderAll();
+      }
+
+      /**********************************************************
+       * ÉTAT DU JEU & SAUVEGARDE
+       **********************************************************/
+
+      let state = {
+        gold: 1000,
+        gems: 10,
+        pulls: 0,
+        wins: 0,
+        losses: 0,
+        inventory: {},
+        team: [],
+        robotStage: 1,
+        loots: {
+          Commun: 0,
+          Rare: 0,
+          Épique: 0,
+          Légendaire: 0,
+        },
+        quests: {},
+        energy: {
+          // 🔋 nouveau
+          current: 10,
+          max: 10,
+          lastRegen: 0,
+          lastExpedition: 0,
+        },
+      };
+
+      const STORAGE_KEY = "mini-gacha-rpg-state-v2";
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state = Object.assign(state, parsed);
+            if (!state.quests) {
+              state.quests = {};
+            }
+          }
+        } catch (e) {
+          console.warn("Impossible de charger la sauvegarde, reset.", e);
+        }
+
+        // Normalisation inventaire
+        for (const [id, entry] of Object.entries(state.inventory)) {
+          if (typeof entry.level !== "number") entry.level = 1;
+          if (typeof entry.xp !== "number") entry.xp = 0;
+          if (typeof entry.copies !== "number") entry.copies = 1;
+          if (typeof entry.ascension !== "number") entry.ascension = 0;
+          if (typeof entry.prestige !== "number") entry.prestige = 0; // ⭐ nouveau
+          entry.id = id;
+        }
+
+        // Normalisation loots
+        if (!state.loots) {
+          state.loots = {
+            Commun: 0,
+            Rare: 0,
+            Épique: 0,
+            Légendaire: 0,
+          };
+        } else {
+          ["Commun", "Rare", "Épique", "Légendaire"].forEach((r) => {
+            if (typeof state.loots[r] !== "number") state.loots[r] = 0;
+          });
+        }
+
+        if (!state.energy) {
+          state.energy = {
+            current: 10,
+            max: 10,
+            lastRegen: 0,
+            lastExpedition: 0,
+          };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          console.warn("Impossible d'enregistrer la sauvegarde.", e);
+        }
+      }
+
+      function resetGame() {
+        if (!confirm("Tu es sûr de vouloir effacer toute la progression ?"))
+          return;
+        state = {
+          gold: 1000,
+          gems: 10,
+          pulls: 0,
+          wins: 0,
+          losses: 0,
+          inventory: {},
+          team: [],
+          robotStage: 1,
+          loots: {
+            Commun: 0,
+            Rare: 0,
+            Épique: 0,
+            Légendaire: 0,
+          },
+        };
+        saveState();
+        appendLog("🔄 Progression réinitialisée.");
+        renderAll();
+      }
+
+      /**********************************************************
+       * UTILITAIRES
+       **********************************************************/
+
+      // Petit helper pour les pauses entre les actions
+      function sleep(ms) {
+        const factor = battleSpeed > 0 ? battleSpeed : 1;
+        return new Promise((resolve) => setTimeout(resolve, ms / factor));
+      }
+
+      // Flag pour éviter de lancer plusieurs combats en même temps
+      let battleInProgress = false;
+
+      let battleSpeed = 1; // 1 = normal, 2 = x2
+
+      // Anime visuellement une attaque
+      async function playAttackAnimation({ attackerIsEnemy, allyId }) {
+        const enemyImg = document.getElementById("enemySprite");
+
+        if (attackerIsEnemy) {
+          // le robot attaque un allié
+          const allyCard = document.querySelector(
+            `.ally-card-mini[data-char-id="${allyId}"]`
+          );
+          if (enemyImg) enemyImg.classList.add("attack-anim");
+          if (allyCard) allyCard.classList.add("hit-anim");
+          await sleep(280);
+          if (enemyImg) enemyImg.classList.remove("attack-anim");
+          if (allyCard) allyCard.classList.remove("hit-anim");
+        } else {
+          // un allié attaque le robot
+          const allyCard = document.querySelector(
+            `.ally-card-mini[data-char-id="${allyId}"]`
+          );
+          if (allyCard) allyCard.classList.add("attack-anim");
+          if (enemyImg) enemyImg.classList.add("hit-anim");
+          await sleep(280);
+          if (allyCard) allyCard.classList.remove("attack-anim");
+          if (enemyImg) enemyImg.classList.remove("hit-anim");
+        }
+      }
+
+      // Met à jour l’affichage du combat (robot + PV de l’équipe)
+      function renderBattleState(allies, robot, round) {
+        const enemyHpBar = document.getElementById("enemyHpBar");
+        const enemyStatsText = document.getElementById("enemyStatsText");
+        const battleTurnInfo = document.getElementById("battleTurnInfo");
+        const battleAllies = document.getElementById("battleArenaAllies");
+        const enemySprite = document.getElementById("enemySprite");
+        const battleStats = document.getElementById("battleStats");
+
+        // Boss
+        if (robot) {
+          if (enemyHpBar) {
+            const ratio = Math.max(0, robot.hp) / robot.maxHp;
+            enemyHpBar.style.width = ratio * 100 + "%";
+          }
+          if (enemyStatsText) {
+            enemyStatsText.textContent = `PV ${robot.hp}/${robot.maxHp} · ATQ ${robot.atk} · Niveau ${state.robotStage}`;
+          }
+        }
+
+        if (enemySprite) {
+          // ton chemin est dans ASSETS.enemyRobot
+          enemySprite.src = ASSETS.enemyRobot;
+        }
+
+        // Tour actuel
+        if (battleTurnInfo) {
+          battleTurnInfo.textContent = round
+            ? `Tour ${round} – l'ordre se joue automatiquement.`
+            : "Combat terminé ou en attente.";
+        }
+
+        // Côté équipe
+        if (battleAllies) {
+          battleAllies.innerHTML = "";
+          allies.forEach((a) => {
+            const card = document.createElement("div");
+            card.className = "ally-card-mini";
+            card.dataset.charId = a.id;
+
+            const img = document.createElement("img");
+            img.className = "ally-sprite";
+            const char = getCharacterById(a.id);
+            img.src = getCharacterImg(char);
+            img.alt = a.name;
+            card.appendChild(img);
+
+            const info = document.createElement("div");
+            info.className = "ally-info";
+
+            const nameEl = document.createElement("div");
+            nameEl.className = "ally-name";
+            nameEl.textContent = a.name;
+            info.appendChild(nameEl);
+
+            const hpWrap = document.createElement("div");
+            hpWrap.className = "hp-bar-small-wrap";
+            const hpInner = document.createElement("div");
+            hpInner.className = "hp-bar-small";
+            const r = a.maxHp > 0 ? Math.max(0, a.hp) / a.maxHp : 0;
+            hpInner.style.width = r * 100 + "%";
+            hpWrap.appendChild(hpInner);
+            info.appendChild(hpWrap);
+
+            const text = document.createElement("div");
+            text.style.fontSize = "0.7rem";
+            text.style.color = "var(--muted)";
+            text.textContent = `PV ${a.hp}/${a.maxHp} · ATQ ${a.atk}`;
+            info.appendChild(text);
+
+            card.appendChild(info);
+
+            if (a.hp <= 0) {
+              card.style.opacity = 0.4;
+            }
+
+            battleAllies.appendChild(card);
+          });
+        }
+
+        // Stats globales du combat dans la barre du bas
+        if (battleStats) {
+          battleStats.innerHTML = `
+            <div>⚙️ Niveau boss : ${state.robotStage}</div>
+            <div>🎰 Tirages : ${state.pulls}</div>
+            <div>⚔️ Victoires : ${state.wins}</div>
+            <div>💀 Défaites : ${state.losses}</div>
+        `;
+        }
+      }
+
+      function initQuestState() {
+        if (!state.quests) state.quests = {};
+        QUESTS.forEach((q) => {
+          if (!state.quests[q.id]) {
+            state.quests[q.id] = {
+              progress: 0,
+              claimed: false,
+              lastClaim: 0,
+            };
+          } else {
+            if (typeof state.quests[q.id].progress !== "number")
+              state.quests[q.id].progress = 0;
+            if (typeof state.quests[q.id].claimed !== "boolean")
+              state.quests[q.id].claimed = false;
+            if (typeof state.quests[q.id].lastClaim !== "number")
+              state.quests[q.id].lastClaim = 0;
+          }
+        });
+      }
+
+      // type = "pulls" | "wins" | "battles" | "upgrade"
+      function updateQuestProgress(type, amount) {
+        initQuestState();
+        QUESTS.forEach((q) => {
+          if (q.type === type) {
+            const data = state.quests[q.id];
+            if (data.claimed) return; // en cooldown, on ne progresse plus
+            data.progress = Math.min(q.target, (data.progress || 0) + amount);
+          }
+        });
+        saveState();
+        renderQuests();
+      }
+
+      function claimQuestReward(questId) {
+        initQuestState();
+        const quest = QUESTS.find((q) => q.id === questId);
+        const data = state.quests[questId];
+        if (!quest || !data) return;
+
+        const cdMs = getQuestCooldownMs(quest);
+        const now = nowMs();
+
+        // Si déjà claimée, on sort (gestion du reset se fait dans renderQuests)
+        if (data.claimed) return;
+        if (data.progress < quest.target) return;
+
+        data.claimed = true;
+        data.lastClaim = now;
+
+        state.gold += quest.rewardGold || 0;
+        state.gems += quest.rewardGems || 0;
+
+        appendLog(
+          `Quête terminée : "${quest.title}" (+${quest.rewardGold} Or${
+            quest.rewardGems ? " & +" + quest.rewardGems + " Gem(s)" : ""
+          }).`,
+          "QUÊTE"
+        );
+
+        saveState();
+        renderAll();
+      }
+
+      function renderQuests() {
+        const container = document.getElementById("questList");
+        if (!container) return;
+        initQuestState();
+        container.innerHTML = "";
+
+        const now = nowMs();
+
+        QUESTS.forEach((q) => {
+          const data = state.quests[q.id];
+          const cdMs = getQuestCooldownMs(q);
+
+          // reset si cooldown terminé
+          if (data.claimed && cdMs > 0) {
+            const elapsed = now - (data.lastClaim || 0);
+            if (elapsed >= cdMs) {
+              data.claimed = false;
+              data.progress = 0;
+              data.lastClaim = 0;
+              saveState();
+            }
+          }
+
+          const item = document.createElement("div");
+          item.className = "inventory-item";
+          item.style.gridTemplateColumns = "2fr 1.4fr auto";
+
+          const main = document.createElement("div");
+          main.className = "inventory-item-main";
+
+          const title = document.createElement("div");
+          title.textContent = q.title;
+          main.appendChild(title);
+
+          const progressText = document.createElement("div");
+          progressText.className = "inventory-item-meta";
+          progressText.textContent = `${data.progress}/${q.target}`;
+          main.appendChild(progressText);
+
+          // info difficulté / cooldown
+          const diffText = document.createElement("div");
+          diffText.className = "inventory-item-meta";
+          let diffLabel = "";
+          if (q.difficulty === "easy") diffLabel = "Simple (5 min)";
+          else if (q.difficulty === "medium") diffLabel = "Moyenne (10 min)";
+          else if (q.difficulty === "normal") diffLabel = "Normale (30 min)";
+          else if (q.difficulty === "hard") diffLabel = "Difficile (1 h)";
+          diffText.textContent = diffLabel;
+          main.appendChild(diffText);
+
+          item.appendChild(main);
+
+          const rewards = document.createElement("div");
+          rewards.className = "inventory-item-meta";
+          rewards.innerHTML =
+            `Récompense : +${q.rewardGold} Or` +
+            (q.rewardGems ? ` & +${q.rewardGems} Gem(s)` : "");
+          item.appendChild(rewards);
+
+          const actions = document.createElement("div");
+          const btn = document.createElement("button");
+          btn.className = "small";
+
+          if (data.claimed) {
+            const elapsed = now - (data.lastClaim || 0);
+            const rem = cdMs - elapsed;
+            if (rem > 0) {
+              btn.textContent = `En recharge (${formatDuration(rem)})`;
+              btn.disabled = true;
+            } else {
+              // devrait être reset plus haut, mais au cas où
+              btn.textContent = "En cours";
+              btn.disabled = true;
+            }
+          } else if (data.progress >= q.target) {
+            btn.textContent = "Réclamer";
+            btn.onclick = () => claimQuestReward(q.id);
+          } else {
+            btn.textContent = "En cours";
+            btn.disabled = true;
+          }
+
+          actions.appendChild(btn);
+          item.appendChild(actions);
+
+          container.appendChild(item);
+        });
+      }
+
+      function runExpedition(type) {
+        regenEnergy();
+        initEnergyState();
+
+        if (state.team.length === 0) {
+          alert(
+            "Tu dois avoir au moins un héros dans ton équipe pour partir en exploration."
+          );
+          return;
+        }
+
+        // coûts en énergie par type d'expédition
+        let energyCost = 0;
+        let gold = 0;
+        let chanceLoot = 0;
+
+        if (type === "short") {
+          energyCost = 1;
+          gold = 80;
+          chanceLoot = 0; // farm d'or pur
+        } else if (type === "standard") {
+          energyCost = 2;
+          gold = 200;
+          chanceLoot = 0.2; // 20% de loot commun
+        } else {
+          return;
+        }
+
+        if (state.energy.current < energyCost) {
+          alert("Pas assez d'énergie pour cette expédition.");
+          return;
+        }
+
+        const cdRemaining = getExpeditionCooldownRemaining();
+        if (cdRemaining > 0) {
+          alert(
+            `Ton équipe se repose encore. Prochaine expédition possible dans ${formatDuration(
+              cdRemaining
+            )}.`
+          );
+          return;
+        }
+
+        // on consomme l'énergie et on pose le cooldown
+        state.energy.current -= energyCost;
+        state.energy.lastExpedition = nowMs();
+
+        // récompenses
+        let msg = `Ton équipe revient d'une expédition et rapporte ${gold} Or.`;
+        state.gold += gold;
+
+        if (Math.random() < chanceLoot) {
+          const rarity = "Commun";
+          const stage = Math.max(1, state.robotStage - 1);
+          addLoot(rarity, stage, (extra) => {
+            msg += " " + extra;
+          });
+        }
+
+        appendLog(msg, "EXPÉDITION");
+        saveState();
+        renderAll();
+      }
+
+      function getCharacterById(id) {
+        return CHARACTERS.find((c) => c.id === id) || null;
+      }
+
+      function getInventoryEntry(id) {
+        return state.inventory[id] || null;
+      }
+
+      function getCharacterImg(char) {
+        return (char && char.img) || ASSETS.defaultCharacter;
+      }
+
+      function addCharacterToInventory(charId) {
+        if (!state.inventory[charId]) {
+          state.inventory[charId] = {
+            id: charId,
+            level: 1,
+            xp: 0,
+            copies: 1,
+            ascension: 0,
+            prestige: 0, // ⭐
+          };
+        } else {
+          state.inventory[charId].copies += 1;
+        }
+      }
+
+      function formatRarity(rarityName) {
+        const r = RARITIES[rarityName];
+        if (!r) return rarityName;
+        return r.label;
+      }
+
+      function appendLog(message, tagText) {
+        const log = document.getElementById("log");
+        if (!log) return;
+
+        const entry = document.createElement("div");
+        entry.className = "log-entry";
+
+        if (tagText) {
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = tagText;
+          entry.appendChild(tag);
+        }
+
+        const textNode = document.createElement("span");
+        textNode.textContent = message;
+        entry.appendChild(textNode);
+
+        log.insertBefore(entry, log.firstChild);
+
+        while (log.childElementCount > 80) {
+          log.removeChild(log.lastChild);
+        }
+      }
+
+      function grantDebugResources() {
+        state.gold += 1000;
+        state.gems += 10;
+        appendLog("Ressources debug ajoutées (+1000 Or, +10 Gems).", "DEV");
+        saveState();
+        renderAll();
+      }
+
+      // Ajout d'XP + éventuels level up
+      function addXp(charId, amount, logFn) {
+        const inv = state.inventory[charId];
+        if (!inv) return;
+
+        inv.xp = (inv.xp || 0) + amount;
+        const char = getCharacterById(charId);
+
+        while (inv.xp >= getXpForNextLevel(inv.level)) {
+          inv.xp -= getXpForNextLevel(inv.level);
+          inv.level += 1;
+          if (typeof logFn === "function") {
+            logFn(
+              `⭐ ${char ? char.name : charId} passe niveau ${inv.level} !`
+            );
+          }
+        }
+      }
+
+      // Stats finales avec ascension
+      function computeStats(char, entry) {
+        const level = entry.level || 1;
+        const asc = entry.ascension || 0;
+        const prestige = entry.prestige || 0;
+
+        let hp = char.baseHp + (level - 1) * 10 + asc * 20;
+        let atk = char.baseAtk + (level - 1) * 2 + asc * 4;
+
+        // chaque étoile donne +3% de stats
+        const mult = 1 + prestige * 0.03;
+        hp = Math.round(hp * mult);
+        atk = Math.round(atk * mult);
+
+        return { hp, atk };
+      }
+
+      function canAscend(entry, char) {
+        const cost = getAscensionCost(entry, char);
+        if (!cost) return false;
+        const current = state.loots[cost.rarity] || 0;
+        return current >= cost.amount;
+      }
+
+      function ascendCharacter(charId) {
+        const entry = getInventoryEntry(charId);
+        const char = getCharacterById(charId);
+        if (!entry || !char) return;
+
+        const cost = getAscensionCost(entry, char);
+        if (!cost) {
+          alert("Ascension max atteinte.");
+          return;
+        }
+
+        const current = state.loots[cost.rarity] || 0;
+        if (current < cost.amount) {
+          alert(
+            `Pas assez de loots ${cost.rarity} (il en faut ${cost.amount}).`
+          );
+          return;
+        }
+
+        state.loots[cost.rarity] -= cost.amount;
+        entry.ascension = (entry.ascension || 0) + 1;
+        updateQuestProgress("upgrade", 1);
+
+        appendLog(
+          `⚡ ${char.name} atteint l'ascension ${entry.ascension} (coût : ${cost.amount} loot(s) ${cost.rarity}).`,
+          "ASCENSION"
+        );
+
+        saveState();
+        renderAll();
+      }
+
+      /**********************************************************
+       * LOGIQUE GACHA
+       **********************************************************/
+
+      function chooseRarity(isPremium) {
+        const weights = [];
+        let total = 0;
+
+        for (const [name, data] of Object.entries(RARITIES)) {
+          const w = isPremium ? data.premiumWeight : data.normalWeight;
+          if (w <= 0) continue;
+          weights.push({ name, weight: w });
+          total += w;
+        }
+
+        let roll = Math.random() * total;
+        for (const entry of weights) {
+          if (roll < entry.weight) {
+            return entry.name;
+          }
+          roll -= entry.weight;
+        }
+        return weights[weights.length - 1].name;
+      }
+
+      function rollCharacter(type) {
+        const isPremium = type === "premium";
+        const rarity = chooseRarity(isPremium);
+
+        const pool = CHARACTERS.filter((c) => c.rarity === rarity);
+        if (pool.length === 0) {
+          return CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)];
+        }
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function pullGacha(type, count = 1) {
+        const costGold = 100;
+        const costGems = 1;
+
+        if (type === "normal") {
+          const totalCost = costGold * count;
+          if (state.gold < totalCost) {
+            alert(`Pas assez d'Or (${totalCost} requis).`);
+            return;
+          }
+          state.gold -= totalCost;
+        } else if (type === "premium") {
+          const totalCost = costGems * count;
+          if (state.gems < totalCost) {
+            alert(`Pas assez de Gems (${totalCost} requis).`);
+            return;
+          }
+          state.gems -= totalCost;
+        } else {
+          return;
+        }
+
+        const results = [];
+        for (let i = 0; i < count; i++) {
+          const char = rollCharacter(type);
+          addCharacterToInventory(char.id);
+          results.push(char);
+          appendLog(
+            `${char.name} obtenu (${formatRarity(char.rarity)}) via tirage ${
+              type === "premium" ? "premium" : "normal"
+            }.`,
+            "GACHA"
+          );
+        }
+
+        state.pulls += count;
+        updateQuestProgress("pulls", count);
+        saveState();
+
+        renderGachaResults(results);
+        renderAll();
+      }
+
+      function renderGachaResults(characters) {
+        const container = document.getElementById("lastGachaResults");
+        if (!container) return;
+        container.innerHTML = "";
+
+        characters.forEach((char) => {
+          const rarity = RARITIES[char.rarity] || {};
+          const card = document.createElement("div");
+          card.className = "char-card";
+
+          const top = document.createElement("div");
+          top.className = "char-card-top";
+
+          const img = document.createElement("img");
+          img.className = "char-portrait";
+          img.src = getCharacterImg(char);
+          img.alt = char.name;
+          top.appendChild(img);
+
+          const text = document.createElement("div");
+          text.className = "char-card-text";
+
+          const name = document.createElement("div");
+          name.className = "char-name";
+          name.textContent = char.name;
+          text.appendChild(name);
+
+          const rarityEl = document.createElement("div");
+          rarityEl.className = "char-rarity";
+          rarityEl.textContent = rarity.label || char.rarity;
+          if (rarity.color) rarityEl.style.color = rarity.color;
+          text.appendChild(rarityEl);
+
+          top.appendChild(text);
+          card.appendChild(top);
+
+          const stats = document.createElement("div");
+          stats.className = "char-stats";
+          stats.innerHTML = `<span>PV ${char.baseHp}</span><span>ATQ ${char.baseAtk}</span>`;
+          card.appendChild(stats);
+
+          const desc = document.createElement("div");
+          desc.style.fontSize = "0.75rem";
+          desc.style.color = "var(--muted)";
+          desc.textContent = char.description || "";
+          card.appendChild(desc);
+
+          container.appendChild(card);
+        });
+      }
+
+      /**********************************************************
+       * GESTION ÉQUIPE
+       **********************************************************/
+
+      function toggleTeamMember(charId) {
+        const idx = state.team.indexOf(charId);
+        if (idx === -1) {
+          if (state.team.length >= 3) {
+            alert("Ton équipe est déjà pleine (max 3).");
+            return;
+          }
+          state.team.push(charId);
+        } else {
+          state.team.splice(idx, 1);
+        }
+        saveState();
+        renderAll();
+      }
+
+      /**********************************************************
+       * LOOTS EN COMBAT
+       **********************************************************/
+
+      function rollLootRarity(isVictory) {
+        const weights = [];
+        let total = 0;
+
+        for (const [name, data] of Object.entries(LOOT_RARITIES)) {
+          const w = isVictory ? data.victoryWeight : data.defeatWeight;
+          if (w <= 0) continue;
+          weights.push({ name, weight: w });
+          total += w;
+        }
+
+        if (total <= 0) return null;
+
+        let roll = Math.random() * total;
+        for (const entry of weights) {
+          if (roll < entry.weight) {
+            return entry.name;
+          }
+          roll -= entry.weight;
+        }
+        return weights[weights.length - 1].name;
+      }
+
+      function addLoot(rarity, stage, logFn) {
+        if (!rarity) return;
+        if (!state.loots[rarity]) state.loots[rarity] = 0;
+        state.loots[rarity] += 1;
+
+        const name = `Noyau Mk.${stage}`;
+        if (typeof logFn === "function") {
+          logFn(`🎁 ${name} (${rarity}) obtenu !`);
+        }
+      }
+
+      /**********************************************************
+       * COMBAT CONTRE LE ROBOT
+       **********************************************************/
+
+      function getRobotStats() {
+        const stage = state.robotStage || 1;
+        const baseHp = 120;
+        const baseAtk = 18;
+
+        return {
+          name: `Robot d'entraînement Mk.${stage}`,
+          maxHp: baseHp + (stage - 1) * 20,
+          atk: baseAtk + (stage - 1) * 2,
+        };
+      }
+
+      function toggleBattleSpeed() {
+        battleSpeed = battleSpeed === 1 ? 2 : 1;
+        const btn = document.getElementById("battleSpeedBtn");
+        if (btn) {
+          btn.textContent =
+            battleSpeed === 1 ? "⚡ Vitesse x1" : "⚡ Vitesse x2";
+        }
+        appendLog(`Vitesse de combat réglée sur x${battleSpeed}.`, "INFO");
+      }
+
+      async function startBattle() {
+        if (battleInProgress) return;
+        if (state.team.length === 0) {
+          alert("Tu dois d'abord ajouter au moins un personnage à ton équipe.");
+          return;
+        }
+
+        battleInProgress = true;
+        const combatButton = document.querySelector(
+          'button[onclick="startBattle()"]'
+        );
+        if (combatButton) combatButton.disabled = true;
+
+        const allies = state.team
+          .map((id) => {
+            const char = getCharacterById(id);
+            const inv = getInventoryEntry(id);
+            if (!char || !inv) return null;
+            const stats = computeStats(char, inv);
+            return {
+              id: char.id,
+              name: char.name,
+              rarity: char.rarity,
+              maxHp: stats.hp,
+              hp: stats.hp,
+              atk: stats.atk,
+            };
+          })
+          .filter(Boolean);
+
+        if (allies.length === 0) {
+          alert("Impossible de construire ton équipe, vérifie ton inventaire.");
+          if (combatButton) combatButton.disabled = false;
+          battleInProgress = false;
+          return;
+        }
+
+        const foughtStage = state.robotStage;
+        const robotBase = getRobotStats();
+        const robot = {
+          name: robotBase.name,
+          maxHp: robotBase.maxHp,
+          hp: robotBase.maxHp,
+          atk: robotBase.atk,
+        };
+
+        let round = 1;
+        const logs = [];
+        const log = (msg) => logs.push(msg);
+
+        renderBattleState(allies, robot, round);
+        await sleep(350);
+
+        while (true) {
+          const aliveAllies = allies.filter((a) => a.hp > 0);
+          if (aliveAllies.length === 0) {
+            log("Tous les membres de l'équipe sont tombés...");
+            break;
+          }
+          if (robot.hp <= 0) {
+            log("Le robot est détruit !");
+            break;
+          }
+
+          log(`-- Tour ${round} --`);
+          renderBattleState(allies, robot, round);
+          await sleep(350);
+
+          // Tour alliés : un par un avec anim
+          for (const ally of aliveAllies) {
+            if (robot.hp <= 0) break;
+
+            const dmg = ally.atk;
+            // anim visuelle
+            await playAttackAnimation({
+              attackerIsEnemy: false,
+              allyId: ally.id,
+            });
+
+            robot.hp = Math.max(0, robot.hp - dmg);
+            log(
+              `${ally.name} inflige ${dmg} dégâts au robot (PV robot: ${robot.hp}/${robot.maxHp}).`
+            );
+            renderBattleState(allies, robot, round);
+            await sleep(350);
+          }
+
+          if (robot.hp <= 0) {
+            log("Le robot s'écroule !");
+            renderBattleState(allies, robot, round);
+            await sleep(600);
+            break;
+          }
+
+          // Tour du boss
+          const aliveAfter = allies.filter((a) => a.hp > 0);
+          if (aliveAfter.length === 0) {
+            log("Tous les membres de l'équipe sont tombés...");
+            break;
+          }
+          const target =
+            aliveAfter[Math.floor(Math.random() * aliveAfter.length)];
+
+          await playAttackAnimation({
+            attackerIsEnemy: true,
+            allyId: target.id,
+          });
+
+          const dmgRobot = robot.atk;
+          target.hp = Math.max(0, target.hp - dmgRobot);
+          log(
+            `Le robot attaque ${target.name} pour ${dmgRobot} dégâts (PV ${target.name}: ${target.hp}/${target.maxHp}).`
+          );
+          renderBattleState(allies, robot, round);
+          await sleep(450);
+
+          round++;
+          if (round > 50) {
+            log("Le combat dure trop longtemps, match nul technique.");
+            break;
+          }
+        }
+
+        const victory = robot.hp <= 0 && allies.some((a) => a.hp > 0);
+        const baseXp = victory
+          ? 40 + (state.robotStage - 1) * 5
+          : 15 + (state.robotStage - 1) * 3;
+
+        for (const ally of allies) {
+          const gain = ally.hp > 0 ? baseXp : Math.floor(baseXp / 2);
+          addXp(ally.id, gain, (msg) => log(msg));
+          log(`+${gain} XP pour ${ally.name}.`);
+        }
+
+        if (victory) {
+          state.wins += 1;
+          updateQuestProgress("wins", 1);
+          updateQuestProgress("battles", 1);
+          const goldReward = 200 + (state.robotStage - 1) * 20;
+          const gemReward = Math.random() < 0.2 ? 1 : 0;
+          state.gold += goldReward;
+          if (gemReward > 0) state.gems += gemReward;
+
+          log(
+            `✅ Victoire ! Récompenses : +${goldReward} Or${
+              gemReward ? " & +" + gemReward + " Gem" : ""
+            }.`
+          );
+
+          const lootCount = 1 + Math.floor((foughtStage - 1) / 3);
+          for (let i = 0; i < lootCount; i++) {
+            const rarity = rollLootRarity(true);
+            addLoot(rarity, foughtStage, (msg) => log(msg));
+          }
+
+          state.robotStage += 1;
+        } else {
+          state.losses += 1;
+          updateQuestProgress("battles", 1);
+          const consolation = 50;
+          state.gold += consolation;
+          log(
+            `❌ Défaite. Tu reçois quand même ${consolation} Or de consolation.`
+          );
+
+          if (Math.random() < 0.3) {
+            const rarity = rollLootRarity(false);
+            addLoot(rarity, foughtStage, (msg) => log(`(Défaite) ${msg}`));
+          }
+        }
+
+        saveState();
+        logs.forEach((l) => appendLog(l, "COMBAT"));
+        renderAll();
+
+        battleInProgress = false;
+        if (combatButton) combatButton.disabled = false;
+        renderBattleState(allies, robot, null);
+      }
+
+      /**********************************************************
+       * RENDER UI
+       **********************************************************/
+
+      function renderCurrencies() {
+        document.getElementById("goldDisplay").textContent = state.gold;
+        document.getElementById("gemsDisplay").textContent = state.gems;
+      }
+
+      function renderInventory() {
+        const container = document.getElementById("inventoryList");
+        if (!container) return;
+        container.innerHTML = "";
+
+        const entries = Object.values(state.inventory);
+
+        if (entries.length === 0) {
+          container.innerHTML =
+            '<div style="font-size:0.8rem;color:var(--muted);">Aucun personnage. Fais quelques tirages dans l\'onglet Gacha.</div>';
+          return;
+        }
+
+        entries.forEach((entry) => {
+          const char = getCharacterById(entry.id);
+          if (!char) return;
+
+          const item = document.createElement("div");
+          item.className = "inventory-item";
+
+          const portraitWrapper = document.createElement("div");
+          const img = document.createElement("img");
+          img.className = "char-portrait-sm";
+          img.src = getCharacterImg(char);
+          img.alt = char.name;
+          portraitWrapper.appendChild(img);
+          item.appendChild(portraitWrapper);
+
+          const main = document.createElement("div");
+          main.className = "inventory-item-main";
+
+          const name = document.createElement("div");
+          name.textContent = char.name;
+          main.appendChild(name);
+
+          const rarityDef = RARITIES[char.rarity] || {};
+          const rarityLine = document.createElement("div");
+          rarityLine.className = "inventory-item-meta";
+          rarityLine.textContent = `Rareté : ${rarityDef.label || char.rarity}`;
+          if (rarityDef.color) rarityLine.style.color = rarityDef.color;
+          main.appendChild(rarityLine);
+
+          const ascLine = document.createElement("div");
+          ascLine.className = "inventory-item-meta";
+          ascLine.textContent = `Ascension : +${entry.ascension || 0}`;
+          main.appendChild(ascLine);
+
+          const prestigeLine = document.createElement("div");
+          prestigeLine.className = "inventory-item-meta";
+          prestigeLine.innerHTML = `Prestige : ${getPrestigeStarsHtml(entry)}`;
+          main.appendChild(prestigeLine);
+
+          item.appendChild(main);
+
+          const stats = document.createElement("div");
+          stats.className = "inventory-item-meta";
+          const xpNeeded = getXpForNextLevel(entry.level);
+          const statValues = computeStats(char, entry);
+          const cost = getAscensionCost(entry, char);
+          stats.innerHTML =
+            `Lvl ${entry.level} (${entry.xp}/${xpNeeded} XP)` +
+            `<br/>PV ${statValues.hp} · ATQ ${statValues.atk}` +
+            `<br/>Copies : ${entry.copies}` +
+            (cost
+              ? `<br/>Prochaine ascension : ${cost.amount} loot(s) ${cost.rarity}`
+              : `<br/>Ascension max atteinte`);
+          item.appendChild(stats);
+
+          const actions = document.createElement("div");
+          const inTeam = state.team.includes(entry.id);
+
+          const btnTeam = document.createElement("button");
+          btnTeam.className = "small";
+          btnTeam.textContent = inTeam ? "Retirer équipe" : "Ajouter équipe";
+          btnTeam.onclick = () => toggleTeamMember(entry.id);
+          actions.appendChild(btnTeam);
+
+          const btnAsc = document.createElement("button");
+          btnAsc.className = "small";
+          btnAsc.style.marginTop = "4px";
+          btnAsc.textContent = "Ascension";
+          btnAsc.disabled = !canAscend(entry, char);
+          btnAsc.title = "Utilise des loots pour augmenter l'ascension";
+          btnAsc.onclick = () => ascendCharacter(entry.id);
+          actions.appendChild(btnAsc);
+
+          const btnPrestige = document.createElement("button");
+          btnPrestige.className = "small";
+          btnPrestige.style.marginTop = "4px";
+          btnPrestige.textContent = "Prestige";
+          btnPrestige.disabled = !canPrestige(entry);
+          btnPrestige.title =
+            "Utilise des doublons + Or pour augmenter le prestige";
+          btnPrestige.onclick = () => prestigeCharacter(entry.id);
+          actions.appendChild(btnPrestige);
+
+          item.appendChild(actions);
+
+          container.appendChild(item);
+        });
+      }
+
+      function renderTeam() {
+        const container = document.getElementById("teamList");
+        if (!container) return;
+        container.innerHTML = "";
+
+        for (let i = 0; i < 3; i++) {
+          const slot = document.createElement("div");
+          const id = state.team[i];
+          const entry = id ? getInventoryEntry(id) : null;
+          const char = id ? getCharacterById(id) : null;
+
+          slot.className = "team-slot";
+          if (char) slot.classList.add("filled");
+
+          if (!char || !entry) {
+            slot.textContent = "Slot vide";
+          } else {
+            const img = document.createElement("img");
+            img.className = "char-portrait-sm";
+            img.src = getCharacterImg(char);
+            img.alt = char.name;
+            slot.appendChild(img);
+
+            const t = document.createElement("div");
+            t.className = "team-text";
+
+            const name = document.createElement("div");
+            name.textContent = char.name;
+            t.appendChild(name);
+
+            const rarityDef = RARITIES[char.rarity] || {};
+            const rarity = document.createElement("div");
+            rarity.className = "inventory-item-meta";
+            rarity.textContent = `${rarityDef.label || char.rarity} – Asc +${
+              entry.ascension || 0
+            }`;
+            if (rarityDef.color) rarity.style.color = rarityDef.color;
+            t.appendChild(rarity);
+
+            const stats = document.createElement("div");
+            stats.className = "inventory-item-meta";
+            const xpNeeded = getXpForNextLevel(entry.level);
+            const statValues = computeStats(char, entry);
+            stats.textContent =
+              `Lvl ${entry.level} (${entry.xp}/${xpNeeded} XP) – ` +
+              `PV ${statValues.hp} · ATQ ${statValues.atk}`;
+            t.appendChild(stats);
+
+            slot.appendChild(t);
+          }
+
+          container.appendChild(slot);
+        }
+
+        const summary = document.getElementById("teamSummary");
+        if (summary) {
+          summary.innerHTML = "";
+          state.team.forEach((id) => {
+            const entry = getInventoryEntry(id);
+            const char = getCharacterById(id);
+            if (!char || !entry) return;
+            const item = document.createElement("div");
+            item.className = "inventory-item";
+            item.style.gridTemplateColumns = "auto 1.7fr auto";
+
+            const imgWrap = document.createElement("div");
+            const img = document.createElement("img");
+            img.className = "char-portrait-sm";
+            img.src = getCharacterImg(char);
+            img.alt = char.name;
+            imgWrap.appendChild(img);
+            item.appendChild(imgWrap);
+
+            const main = document.createElement("div");
+            main.className = "inventory-item-main";
+            const name = document.createElement("div");
+            name.textContent = char.name;
+            main.appendChild(name);
+
+            const rarityDef = RARITIES[char.rarity] || {};
+            const rarity = document.createElement("div");
+            rarity.className = "inventory-item-meta";
+            rarity.textContent = `${rarityDef.label || char.rarity} – Asc +${
+              entry.ascension || 0
+            }`;
+            if (rarityDef.color) rarity.style.color = rarityDef.color;
+            main.appendChild(rarity);
+
+            item.appendChild(main);
+
+            const stats = document.createElement("div");
+            stats.className = "inventory-item-meta";
+            const xpNeeded = getXpForNextLevel(entry.level);
+            const statValues = computeStats(char, entry);
+            stats.innerHTML =
+              `Lvl ${entry.level} (${entry.xp}/${xpNeeded} XP)` +
+              `<br/>PV ${statValues.hp} · ATQ ${statValues.atk}`;
+            item.appendChild(stats);
+
+            summary.appendChild(item);
+          });
+
+          if (state.team.length === 0) {
+            summary.innerHTML =
+              "<div style=\"font-size:0.8rem;color:var(--muted);\">Pas encore d'équipe : va dans l'onglet Équipe pour en ajouter une.</div>";
+          }
+        }
+      }
+
+      function renderBattleInfo() {
+        const enemyBoxName = document.getElementById("enemyName");
+        const enemyStatsText = document.getElementById("enemyStatsText");
+        const enemyHpBar = document.getElementById("enemyHpBar");
+        const battleStats = document.getElementById("battleStats");
+        const enemySprite = document.getElementById("enemySprite");
+
+        const robot = getRobotStats();
+
+        if (enemyBoxName) enemyBoxName.textContent = robot.name;
+        if (enemyStatsText)
+          enemyStatsText.textContent = `PV : ${robot.maxHp} · ATQ : ${robot.atk} · Niveau robot : ${state.robotStage}`;
+        if (enemyHpBar) enemyHpBar.style.width = "100%";
+        if (enemySprite) enemySprite.src = ASSETS.enemyRobot;
+
+        if (battleStats) {
+          battleStats.innerHTML = `
+                <div>⚙️ Niveau robot : ${state.robotStage}</div>
+                <div>🎰 Tirages : ${state.pulls}</div>
+                <div>⚔️ Victoires : ${state.wins}</div>
+                <div>💀 Défaites : ${state.losses}</div>
+            `;
+        }
+
+        document.getElementById("statPulls").textContent = state.pulls;
+        document.getElementById("statWins").textContent = state.wins;
+        document.getElementById("statLosses").textContent = state.losses;
+      }
+
+      function renderLootSummary() {
+        const container = document.getElementById("lootSummary");
+        if (!container) return;
+        container.innerHTML = "";
+
+        Object.entries(state.loots).forEach(([rarity, count]) => {
+          const def = LOOT_RARITIES[rarity] || {};
+          const div = document.createElement("div");
+
+          if (def.icon) {
+            const img = document.createElement("img");
+            img.src = def.icon;
+            img.alt = rarity;
+            img.className = "loot-icon";
+            div.appendChild(img);
+          }
+
+          const txt = document.createElement("span");
+          txt.textContent = `${rarity} : ${count}`;
+          if (def.color) txt.style.color = def.color;
+          div.appendChild(txt);
+
+          container.appendChild(div);
+        });
+      }
+
+      function renderCodex() {
+        const container = document.getElementById("codexList");
+        if (!container) return;
+        container.innerHTML = "";
+
+        CHARACTERS.forEach((char) => {
+          const rarityDef = RARITIES[char.rarity] || {};
+
+          const item = document.createElement("div");
+          item.className = "codex-item";
+
+          const imgWrap = document.createElement("div");
+          const img = document.createElement("img");
+          img.className = "codex-portrait";
+          img.src = getCharacterImg(char);
+          img.alt = char.name;
+          imgWrap.appendChild(img);
+          item.appendChild(imgWrap);
+
+          const content = document.createElement("div");
+
+          const header = document.createElement("div");
+          header.className = "codex-header";
+
+          const name = document.createElement("div");
+          name.className = "codex-name";
+          name.textContent = char.name;
+          header.appendChild(name);
+
+          const rarityEl = document.createElement("div");
+          rarityEl.className = "codex-rarity";
+          rarityEl.textContent = rarityDef.label || char.rarity;
+          if (rarityDef.color) rarityEl.style.color = rarityDef.color;
+          header.appendChild(rarityEl);
+
+          content.appendChild(header);
+
+          const body = document.createElement("div");
+          body.className = "codex-body";
+          body.innerHTML =
+            `PV de base : ${char.baseHp} · ATQ de base : ${char.baseAtk}<br/>` +
+            (char.description || "");
+          content.appendChild(body);
+
+          item.appendChild(content);
+
+          container.appendChild(item);
+        });
+      }
+
+      function renderAll() {
+        renderCurrencies();
+        renderInventory();
+        renderTeam();
+        renderBattleInfo();
+        renderLootSummary();
+        renderCodex();
+        renderQuests();
+        renderEnergyUI(); // 🔋 nouveau
+      }
+
+      /**********************************************************
+       * TABS
+       **********************************************************/
+
+      function setupTabs() {
+        const buttons = document.querySelectorAll(".tab-btn");
+        const panels = document.querySelectorAll(".panel");
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-panel");
+            buttons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            panels.forEach((p) => {
+              p.classList.toggle("active", p.id === targetId);
+            });
+          });
+        });
+      }
+
+      /**********************************************************
+       * INIT
+       **********************************************************/
+
+      function init() {
+        loadState();
+        setupTabs();
+        renderAll(); // premier rendu complet
+        startCooldownLoop(); // 🔁 lance le rafraîchissement des timers
+        appendLog(
+          "Jeu prêt. Gacha, sprites & ascension : amuse-toi bien ✨",
+          "INFO"
+        );
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    </script>
+  </body>
+</html>
